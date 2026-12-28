@@ -1,314 +1,229 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="fr">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Mohamed Alae Bahrar – Portfolio</title>
-  <meta name="description" content="Engineering course, mobility, career, civic engagement & activities." />
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
-  <style>
-    :root{--bg:#0b0c0f;--bg2:#0f1117;--muted:#a7adbe;--text:#e8e9ee;--brand:#00d084;--brand2:#1de9b6;--card:#111419;--line:#203040;--ring:#2b90d9}
-    *{box-sizing:border-box}
-    html,body{margin:0;height:100%}
-    body{font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial;color:var(--text);background:linear-gradient(180deg,var(--bg) 0%,#0e1218 100%)}
-    /* MATRIX GIF background */
-    body::before{content:"";position:fixed;inset:0;background:url('files/matrix.gif') center/cover no-repeat fixed;opacity:.20;pointer-events:none;filter:contrast(115%) saturate(120%)}
-    a{color:inherit;text-decoration:none}
-    .wrap{max-width:1200px;margin:0 auto;padding:24px}
-    header{position:sticky;top:0;z-index:40;background:rgba(11,12,15,.72);backdrop-filter:blur(8px);border-bottom:1px solid #1b2230}
-    .top{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:14px 24px}
-    .brand{display:flex;gap:10px;align-items:center}
-    .dot{width:10px;height:10px;border-radius:999px;background:var(--brand2)}
-    .brand h1{font-size:18px;margin:0;font-weight:800;letter-spacing:.2px}
-    nav{display:flex;gap:22px;align-items:center}
-    nav a{font-size:13px;letter-spacing:.04em;color:#d7dbe9;opacity:.85;border-bottom:2px solid transparent;padding:8px 0}
-    nav a.active{color:#eaf2ff;border-color:var(--brand2)}
-    .lang{display:flex;gap:6px;margin-left:8px}
-    .lang button{cursor:pointer;background:#0f1117;border:1px solid #263246;color:#cfd6e8;padding:6px 10px;border-radius:999px;font-size:12px}
-    .lang button.active{outline:2px solid var(--ring);color:#fff}
-    .hero{display:grid;grid-template-columns:1.1fr .9fr;gap:22px;align-items:center;padding:28px 0}
-    .hero-card{background:linear-gradient(180deg,#0f1117 0%,#0c1016 100%);border:1px solid #1f2733;border-radius:18px;padding:18px;position:relative}
-    .chip{display:inline-block;border:1px solid #2b2f3a;color:#a9adba;padding:6px 10px;border-radius:999px;font-size:12px}
-    .title{font-family:"Playfair Display",serif;font-weight:800;letter-spacing:.2px;font-size:clamp(28px,5vw,44px);margin:6px 0 6px}
-    .lead{color:var(--muted);line-height:1.7}
-    .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
-    .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:#0d1016;border:1px solid #2b2f3a;color:#e8e9ee;padding:10px 14px;border-radius:12px;font-weight:600}
-    .btn.primary{background:#0f6b57;border-color:#0d5a4a}
-    .btn:hover{border-color:#3a79b3}
-    section.page{display:none;animation:.5s ease both fadeIn}
-    section.page.active{display:block}
-    @keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-    .card{background:rgba(17,20,25,.9);border:1px solid #1c2332;border-radius:18px;padding:22px}
-    h2{font-family:"Playfair Display",serif;margin:0 0 10px;font-size:clamp(22px,3.5vw,34px)}
-    h3{margin:10px 0 6px;font-size:18px}
-    p{color:#c6ccda;line-height:1.75}
-    .cols{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-    .mono{font-family:ui-monospace,Menlo,Consolas,monospace}
-    footer{border-top:1px solid #1b2230;color:#9aa1b5;margin-top:26px;padding:20px 24px;text-align:center;font-size:13px}
-    @media (max-width:900px){.hero{grid-template-columns:1fr}.cols{grid-template-columns:1fr}}
-    /* round profile with neon ring */
-    .avatar{width:140px;height:140px;border-radius:999px;object-fit:cover;border:3px solid rgba(0,208,132,.6);box-shadow:0 0 0 4px rgba(0,208,132,.18),0 0 40px rgba(0,208,132,.22)}
-    /* Subtabs component */
-    .subtabs{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
-    .tabbtn{padding:8px 12px;border-radius:999px;border:1px solid #2b2f3a;background:#0d1016;color:#dfe7ff;cursor:pointer}
-    .tabbtn.active{border-color:#00d084;background:#0b1614}
-    .subpage{display:none;margin-top:10px}
-    .subpage.active{display:block}
-    /* language bars */
-    .langgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-    .langcard{background:rgba(9,12,16,.7);border:1px solid #233041;border-radius:14px;padding:14px}
-    .bar{height:8px;border-radius:8px;background:#0a1419;border:1px solid #263246;overflow:hidden}
-    .bar>span{display:block;height:100%;background:linear-gradient(90deg,#00d084,#1de9b6)}
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mohamed Alae Bahrar — Élève ingénieur en génie électrique</title>
+<meta name="description" content="Portfolio de Mohamed Alae Bahrar, élève ingénieur à Toulouse INP – ENSEEIHT. Réseaux électriques, électronique de puissance, stage à l’ONEE et projet professionnel.">
+<meta name="theme-color" content="#081522">
+<link rel="icon" href="assets/mab.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="fr" href="index.html"><link rel="alternate" hreflang="en" href="en.html">
+<link rel="preload" href="assets/reseau.webp" as="image" fetchpriority="high">
+<link rel="preload" href="assets/Manrope_700Bold.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script defer src="main.js"></script><script defer src="assistant.js"></script>
 </head>
 <body>
-  <header>
-    <div class="top">
-      <div class="brand"><span class="dot"></span><h1>Mohamed Alae Bahrar</h1><span class="chip" id="role">Student Engineer</span></div>
-      <nav id="nav">
-        <a href="#home" data-page="home" class="active">HOME</a>
-        <a href="#engineering" data-page="engineering">ENGINEERING COURSE</a>
-        <a href="#mobility" data-page="mobility">INTERNATIONAL MOBILITY</a>
-        <a href="#career" data-page="career">CAREER</a>
-        <a href="#civic" data-page="civic">CIVIC ENGAGEMENT & LEADERSHIP</a>
-        <a href="#activities" data-page="activities">OTHER ACTIVITIES</a>
-      </nav>
-      <div class="lang" aria-label="Language selector">
-        <button id="btn-fr" type="button">FR</button>
-        <button id="btn-en" type="button" class="active">EN</button>
-      </div>
-    </div>
-  </header>
+<a class="skip" href="#contenu">Accéder au contenu</a>
+<header><div class="wrap bar">
+<a class="brand" href="#home" aria-label="Mohamed Alae Bahrar"><svg class="icon wave" viewBox="0 0 50 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M1 17h8L17 3l9 26L35 9l5 8h8"/></svg>MAB</a>
+<nav id="nav" aria-label="Navigation principale">
+<a href="#home" aria-current="location">Accueil</a><a href="#projets">Projets</a><a href="#parcours">Parcours</a><a href="#career">Projet pro</a><a href="#contact">Contact</a>
+</nav>
+<div class="tools"><div class="languages"><a lang="fr" href="index.html" title="Français" aria-current="page">FR</a><span>/</span><a lang="en" href="en.html" title="English" >EN</a></div>
+<button class="cvbtn" data-open="cv"><svg class="icon dl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 2v12m-5-5 5 5 5-5M4 14v4q0 2 2 2h12q2 0 2-2v-4"/></svg><span><em>Mon </em>CV</span></button>
+<button class="hamburger" aria-expanded="false" aria-label="Menu" aria-controls="nav"><svg class="icon menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 7h18M3 16h18"/></svg><svg class="icon close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M5 19L19 5"/></svg></button></div>
+</div><div class="progress"></div></header>
+<main id="contenu">
+<section class="hero" id="home">
+<div class="scenes" aria-hidden="true">
+<img class="shown" src="assets/reseau.webp" fetchpriority="high" alt="">
+<img src="assets/electronique.webp" fetchpriority="low" alt=""><img src="assets/traction.webp" fetchpriority="low" alt="">
+</div>
+<div class="wrap stage">
+<div class="intro">
+<p class="kicker">Élève ingénieur <span></span> <b>Toulouse INP – ENSEEIHT</b></p>
+<h1>Mohamed Alae<br>Bahrar<i>.</i></h1>
+<p class="deck">En deuxième année de génie électrique, je me spécialise dans les réseaux électriques et la conversion d’énergie.</p>
+<div class="actions"><a class="btn primary" href="#projets">Découvrir mes projets</a><a class="btn glass" href="#contact"><svg class="icon mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 5h16q2 0 2 2v10q0 2-2 2H4q-2 0-2-2V7q0-2 2-2M3 6l9 7 9-7"/></svg>Me contacter</a></div>
+</div>
+<div class="hero-bottom">
+<div class="social"><a aria-label="LinkedIn" href="https://www.linkedin.com/in/mohamed-alae-bahrar-07890b35b/" target="_blank" rel="noopener"><svg class="icon in" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 2h18a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1M8 19H5V9.4h3ZM6.5 8a1.7 1.7 0 1 0 0-3.4 1.7 1.7 0 0 0 0 3.4M19 19h-3v-5q0-2.3-1.6-2.3-1.8 0-1.8 2.4V19h-3V9.4h2.85v1.3Q13.5 9 15.5 9 19 9 19 13Z"/></svg></a><a aria-label="GitHub" href="https://github.com/exosfounder-ui" target="_blank" rel="noopener"><svg class="icon git" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 1.4a10.8 10.8 0 0 0-3.42 21c.55.1.74-.23.74-.52v-2c-3.03.66-3.66-1.29-3.66-1.29-.5-1.28-1.21-1.62-1.21-1.62-.99-.67.07-.66.07-.66 1.1.08 1.68 1.13 1.68 1.13.97 1.68 2.55 1.2 3.17.91.1-.7.39-1.19.7-1.46-2.42-.28-4.95-1.21-4.95-5.36 0-1.19.42-2.15 1.11-2.92-.1-.27-.48-1.37.11-2.86 0 0 .91-.29 2.97 1.1a10.26 10.26 0 0 1 5.4 0c2.06-1.39 2.97-1.1 2.97-1.1.59 1.49.22 2.59.1 2.86.7.77 1.12 1.73 1.12 2.92 0 4.17-2.55 5.08-4.97 5.35.39.34.74 1 .74 2.02v3.01c0 .29.19.63.75.52A10.8 10.8 0 0 0 12 1.4Z"/></svg></a><span class="location"><svg class="icon pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M20 10c0 5.6-8 12-8 12S4 15.6 4 10a8 8 0 0 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0"/></svg> Toulouse, France</span></div>
+<a class="scroll" href="#projets" aria-label="Défiler vers les projets"><svg class="icon mouse" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5.5 8a6.5 6.5 0 0 1 13 0v8a6.5 6.5 0 0 1-13 0ZM12 6v4"/></svg></a>
+<div class="switcher" role="group" aria-label="Thèmes du portfolio">
+<span class="caption" aria-live="polite">Réseaux électriques</span>
+<button aria-pressed="true" aria-label="Réseaux électriques"><img src="assets/reseau.webp" alt=""></button>
+<button aria-pressed="false" aria-label="Électronique de puissance"><img src="assets/electronique.webp" alt=""></button>
+<button aria-pressed="false" aria-label="Traction ferroviaire"><img src="assets/traction.webp" alt=""></button>
+</div></div></div>
+</section>
+<section id="projets" class="paper section"><div class="wrap">
+<div class="head"><div><p class="kicker">Études et réalisations</p><h2>Mes projets<i>.</i></h2></div>
+<a class="btn outline" href="#labo"><svg class="icon scope" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M2 12h5l3-9 4 18 3-9h5"/></svg> Essayer le simulateur</a></div>
+<div class="gallery">
+<article class="tile reveal"><div class="cover"><img src="assets/traction.webp" alt="" loading="lazy"><span>PLECS</span></div>
+<p class="meta">Réseaux de transport</p><h3><button data-open="equilibre">Équilibrer un réseau qui alimente un train<svg class="icon plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></h3><p>De 3,764 % à 0,278 % de déséquilibre en tension.</p></article>
+<article class="tile reveal"><div class="cover"><img src="assets/electronique.webp" alt="" loading="lazy"><span>PLECS</span></div>
+<p class="meta">Électronique de puissance</p><h3><button data-open="onduleur">Une alimentation ferroviaire à 15 kV<svg class="icon plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></h3><p>Pourquoi l’ondulation du bus continu dépasse-t-elle 5 % ?</p></article>
+<article class="tile reveal"><div class="cover"><img src="assets/centrale.webp" alt="" loading="lazy"><span>HTA / BT</span></div>
+<p class="meta">Raccordement au réseau</p><h3><button data-open="solaire">Une centrale solaire de 17,5 MWc<svg class="icon plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></h3><p>Huit postes de transformation à raccorder au réseau 20 kV.</p></article>
+<article class="tile reveal"><div class="cover"><img src="assets/nios.webp" alt="" loading="lazy"><span>C / Nios II</span></div>
+<p class="meta">Systèmes embarqués</p><h3><button data-open="bob">Les interruptions du robot BoB<svg class="icon plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></h3><p>Retrouver à l’oscilloscope la cause d’une pause de 500 ms.</p></article>
+</div></div></section>
+<section id="labo" class="lab section"><div class="wrap">
+<div class="head"><div><p class="kicker">Simulateur interactif</p><h2>Pourquoi monter<br>en tension<i> ?</i></h2></div>
+<p>Pour transporter une même puissance, on peut réduire le courant en augmentant la tension. Faites varier la tension et la charge pour observer les pertes par effet Joule.</p></div>
+<div class="console">
+<div class="controls">
+<fieldset><legend>Tension entre phases</legend><div class="seg">
+<label><input name="U" type="radio" value="20" checked><span>20 kV</span></label><label><input name="U" type="radio" value="63" ><span>63 kV</span></label><label><input name="U" type="radio" value="225" ><span>225 kV</span></label>
+</div></fieldset>
+<div class="range"><label for="power">Puissance active</label><output id="P" for="power">12 MW</output>
+<input id="power" type="range" min="1" max="20" value="12" step="0.5"></div>
+<div class="range"><label for="factor">Facteur de puissance</label><output id="PF" for="factor">0,90</output>
+<input id="factor" type="range" min="0.65" max="1" value="0.90" step="0.01"></div>
+<button id="reset">Réinitialiser</button></div>
+<div class="scopebox">
+<div class="chart-head"><div>Courant efficace<strong id="amps"></strong></div><div>Pertes Joule<strong id="loss"></strong></div></div>
+<svg class="chart" viewBox="0 0 600 192" role="img" aria-label="Courants instantanés des trois phases en ampères">
+<defs><pattern id="mesh" width="27" height="20" x="52" y="16" patternUnits="userSpaceOnUse"><path d="M27 0H0V20" stroke="#a6c7e8" stroke-opacity=".22" fill="none"/></pattern></defs>
+<path d="M52 16h540v160H52z" fill="url(#mesh)" stroke="#a6c7e8" stroke-opacity=".18"/>
+<path d="M52 96H592" stroke="#8194ab" stroke-dasharray="3 6"/>
+<g fill="none" stroke-width="2.4"><path id="wa" stroke="#ff905f"/><path id="wb" stroke="#83bdfb"/><path id="wc" stroke="#70dac7"/></g>
+<g fill="#c3d2e0" font-size="15" text-anchor="end"><text x="46" y="22" id="up"></text><text x="46" y="100">0</text><text x="46" y="177" id="down"></text></g>
+</svg>
+<div class="key"><span>A</span><span>B</span><span>C</span><small>50 Hz &nbsp; · &nbsp; 0 – 40 ms</small></div>
+<p id="impact" aria-live="polite"></p></div></div>
+<details class="math"><summary>Hypothèses et équations<svg class="icon plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
+<div><p>Réseau triphasé équilibré, courants sinusoïdaux et résistance de 1 Ω par phase, identique aux trois tensions. U et I sont les valeurs efficaces au récepteur. L’axe vertical se recale automatiquement en ampères. La charge est inductive ou résistive. Le modèle néglige les pertes des transformateurs et les effets capacitifs. Cet exemple est indépendant des simulations PLECS.</p>
+<strong>I = P / (√3 U cos φ)<br>P<sub>J</sub> = 3 R I²</strong></div></details>
+</div></section>
+<section id="parcours" class="section paper"><div class="wrap">
+<p class="kicker">Mon parcours</p><h2>De Casablanca à Toulouse<i>.</i></h2>
+<div class="bio reveal">
+<img src="assets/mohamed.jpg" alt="Mohamed Alae Bahrar" width="480" height="478" loading="lazy">
+<div><p class="lead">À Fès, j’ai passé six semaines à redessiner des postes électriques. À Toulouse, je cherche à comprendre ce qui se passe sur les lignes qui les relient.</p>
+<p>Un schéma indique où se raccorde un transformateur. Il ne dit pas comment les courants changent quand un train accélère. C’est cette deuxième question qui m’a amené à étudier les déséquilibres du réseau et les moyens de les corriger.</p>
+<button class="quiet" data-open="cv"><svg class="icon doc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 2h8l5 5v13q0 2-2 2H6q-2 0-2-2V4q0-2 2-2ZM14 2v6h5M8 12h7M8 16h5"/></svg> Consulter mon CV</button></div></div>
+<div class="journey"><div class="steps">
+<article><span class="meta">Depuis 2025</span><h3>Toulouse INP – ENSEEIHT</h3>
+<p>Deuxième année du cycle ingénieur, département 3EA, parcours Énergie. Après le tronc commun, j’étudie les machines, les réseaux de transport, l’électronique de puissance et la commande numérique.</p></article>
+<article><span class="meta">Juillet – août 2026</span><h3>Stage à l’ONEE, Fès</h3>
+<p>J’ai retracé sous AutoCAD les schémas de repérage de cinq postes haute tension pour la Division Exploitation Transport. Deux visites de sites m’ont aidé à reconnaître les appareils que je dessinais.</p>
+<button class="quiet" data-open="onee"><svg class="icon doc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 2h8l5 5v13q0 2-2 2H6q-2 0-2-2V4q0-2 2-2ZM14 2v6h5M8 12h7M8 16h5"/></svg> Voir ma mission</button></article>
+<article><span class="meta">2023 – 2025</span><h3>Prépa MPSI–MP, Casablanca</h3>
+<p>Au Lycée d’Excellence Mohammed VI, j’ai choisi la guitare pour mon projet de recherche en prépa. Avec des chaînes de Markov et un programme Python, j’ai étudié comment modéliser les transitions entre accords.</p></article>
+</div><aside><h3>Au-delà des cours</h3>
+<details id="mobility" open><summary>Mobilité internationale<svg class="icon plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
+<p>J’ai quitté le Maroc pour poursuivre mes études en France. L’été suivant, je suis retourné à Fès pour mon stage. J’aimerais maintenant travailler dans une équipe où je devrai aussi défendre mes choix techniques en anglais.</p><p>Arabe, ma langue maternelle · Français · Anglais · Notions d’espagnol</p></details>
+<details id="civic"><summary>Engagement et entraide<svg class="icon plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><p>À la bibliothèque de mon lycée, j’aidais les élèves à trouver des ouvrages et je suivais les prêts. J’ai aussi participé à des groupes de révision. J’aime le moment où quelqu’un reprend une explication avec ses propres mots et repère une hypothèse que le groupe avait oubliée.</p></details>
+<details id="activities"><summary>Guitare, échecs et sport<svg class="icon plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><p>La guitare m’a donné un sujet de recherche. Les échecs m’ont donné l’habitude de revenir sur une décision après la partie. Je garde aussi du temps pour la course et la musculation.</p></details>
+</aside></div></div></section>
+<section id="career" class="career section"><div class="wrap">
+<p class="kicker">Projet personnel et professionnel</p>
+<h2>Devenir ingénieur d’études<br>en réseaux électriques<i>.</i></h2>
+<div class="road">
+<img class="reveal" src="assets/poste.webp" alt="Illustration d’un transformateur haute tension" loading="lazy">
+<div class="steps">
+<article><span class="meta">Semestre 8 · Mon premier choix</span>
+<h3>Systèmes électriques du futur <small>SEF</small></h3>
+<p>Notre filtre d’onduleur respectait la limite d’ondulation avec une source idéale. Avec un redresseur en entrée, il la dépassait. Je veux apprendre à prendre en compte ces interactions dès la conception, en approfondissant la commande des convertisseurs et les mécanismes de commutation.</p></article>
+<article><span class="meta">Été 2027 · Stage recherché</span><h3>Quatre mois en bureau d’études</h3>
+<p>À partir de juin, je souhaite participer à une étude de raccordement ou de protection. J’aimerais suivre un dossier depuis le schéma unifilaire et le calcul des courants de défaut jusqu’aux essais, pour confronter mes hypothèses aux mesures.</p></article>
+<article><span class="meta">Troisième année · Parcours envisagé</span><h3>Conversion électrique et réseaux d’énergie <small>CERE</small></h3>
+<p>Je souhaite approfondir les réseaux de puissance et la conception des convertisseurs. L’étude de Grand-Brassac m’a donné une question à poursuivre. Quand une centrale solaire injecte de la puissance sur un réseau existant, comment choisir le raccordement et vérifier que les protections restent adaptées ?</p></article>
+<a class="quiet" target="_blank" rel="noopener" href="https://www.enseeiht.fr/fr/formation/formation-ingenieur/departement-3ea/programme-3ea.html"><svg class="icon doc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 2h8l5 5v13q0 2-2 2H6q-2 0-2-2V4q0-2 2-2ZM14 2v6h5M8 12h7M8 16h5"/></svg> Programme 3EA de l’ENSEEIHT</a>
+</div></div></div></section>
+<section id="contact" class="contact section"><div class="wrap">
+<p class="kicker">Contact</p><h2>Parlons énergie<i>.</i></h2>
+<p>Je recherche un stage de quatre mois à partir de juin 2027, en études de réseaux ou en électronique de puissance.</p>
+<div class="mailrow"><a href="mailto:mohamedalaebahrar@gmail.com">mohamedalaebahrar@gmail.com</a><button id="copy" aria-label="Copier l’adresse e-mail"><svg class="icon copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M8 8h13v13H8zM15 5V3H3v12h2"/></svg></button></div>
+<span id="copied" role="status"></span>
+<div class="actions"><a class="btn primary" href="https://www.linkedin.com/in/mohamed-alae-bahrar-07890b35b/" target="_blank" rel="noopener"><svg class="icon in" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 2h18a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1M8 19H5V9.4h3ZM6.5 8a1.7 1.7 0 1 0 0-3.4 1.7 1.7 0 0 0 0 3.4M19 19h-3v-5q0-2.3-1.6-2.3-1.8 0-1.8 2.4V19h-3V9.4h2.85v1.3Q13.5 9 15.5 9 19 9 19 13Z"/></svg> LinkedIn</a><button class="btn glass" data-open="cv"><svg class="icon dl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 2v12m-5-5 5 5 5-5M4 14v4q0 2 2 2h12q2 0 2-2v-4"/></svg> Télécharger mon CV</button><button class="quiet" data-open="assistant"><svg class="icon talk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 4h14a3 3 0 0 1 3 3v9a3 3 0 0 1-3 3h-9l-6 3v-3q-2 0-2-3V7a3 3 0 0 1 3-3ZM6 12h3l2-4 3 7 2-4h2"/></svg> Interroger le portfolio</button></div>
+</div></section></main>
+<footer><div class="wrap"><a class="brand" href="#home" aria-label="Revenir en haut"><svg class="icon wave" viewBox="0 0 50 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M1 17h8L17 3l9 26L35 9l5 8h8"/></svg>MAB</a><p>© 2026 Mohamed Alae Bahrar</p><button data-open="credits">Crédits et usage de l’IA</button></div></footer>
+<button id="fab" data-open="assistant" aria-label="Interroger le portfolio"><svg class="icon talk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 4h14a3 3 0 0 1 3 3v9a3 3 0 0 1-3 3h-9l-6 3v-3q-2 0-2-3V7a3 3 0 0 1 3-3ZM6 12h3l2-4 3 7 2-4h2"/></svg><span>Une question ?</span></button>
+<dialog id="cv" aria-labelledby="cv-title"><div class="inside">
+<p class="kicker">Mohamed Alae Bahrar</p><h2 id="cv-title">Mon CV<i>.</i></h2>
+<p>Génie électrique · Stage de quatre mois à partir de juin 2027</p>
+<div class="cv-list">
+<a href="files/CV_FR.pdf" target="_blank" rel="noopener" lang="fr"><svg class="icon doc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 2h8l5 5v13q0 2-2 2H6q-2 0-2-2V4q0-2 2-2ZM14 2v6h5M8 12h7M8 16h5"/></svg><span>CV français<small>PDF · 1 page</small></span><svg class="icon dl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 2v12m-5-5 5 5 5-5M4 14v4q0 2 2 2h12q2 0 2-2v-4"/></svg></a>
+<a href="files/CV_EN.pdf" target="_blank" rel="noopener" lang="en"><svg class="icon doc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 2h8l5 5v13q0 2-2 2H6q-2 0-2-2V4q0-2 2-2ZM14 2v6h5M8 12h7M8 16h5"/></svg><span>English CV<small>PDF · 1 page</small></span><svg class="icon dl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 2v12m-5-5 5 5 5-5M4 14v4q0 2 2 2h12q2 0 2-2v-4"/></svg></a>
+</div></div></dialog>
+<dialog id="credits" aria-labelledby="credit-title"><div class="inside">
+<h2 id="credit-title">Crédits<i>.</i></h2>
+<p>Les résultats des études viennent de nos comptes rendus de binôme à l’ENSEEIHT. Le simulateur est un modèle pédagogique distinct.</p>
+<p>J’ai utilisé l’IA pour m’aider à structurer les textes, à les traduire, à développer le site et à créer les illustrations industrielles. Elles ne représentent pas les sites visités. Mon portrait, la carte et les relevés d’oscilloscope sont des photographies réelles.</p>
+<p>L’assistant classe les questions sur cet appareil et sélectionne une réponse rédigée à l’avance. Aucun message n’est transmis à un serveur.</p>
+<p><a href="assets/licence-manrope.txt">Manrope</a> · <a href="assets/licence-dm-sans.txt">DM Sans</a> · <a href="assets/licence-dm-mono.txt">DM Mono</a></p></div></dialog>
+<dialog id="assistant" aria-labelledby="assistant-title"><div class="inside">
+<p class="kicker">Assistant du portfolio</p>
+<h2 id="assistant-title">Une question<i> ?</i></h2>
+<p>Posez une question sur mon parcours. Un modèle local la rapproche des réponses que j’ai préparées.</p>
+<div class="suggestions"><button>Pourquoi SEF ?</button><button>Quel stage ?</button><button>Un résultat chiffré ?</button></div>
+<form id="ask"><input id="query" type="search" maxlength="200" aria-label="Votre question" placeholder="Ex. Qu’as-tu fait à l’ONEE ?" autocomplete="off" required>
+<button class="btn dark">Poser</button></form>
+<div class="answer" aria-live="polite" hidden><p></p><button class="quiet"></button></div>
+</div></dialog>
+<template id="close"><button class="dismiss" data-close aria-label="Fermer"><svg class="icon close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M5 19L19 5"/></svg></button></template>
+<dialog class="project" id="equilibre" aria-labelledby="equilibre-title">
+<img class="story-cover" loading="lazy" src="assets/traction.webp" alt="">
+<div class="inside"><p class="kicker">Réseaux de transport</p><h2 id="equilibre-title">Équilibrer un réseau qui alimente un train<i>.</i></h2>
+<p class="byline">Étude en binôme · PLECS · Décembre 2026</p><p class="question">Une sous-station ferroviaire monophasée soutire du courant sur deux phases du réseau triphasé. Que voit la troisième phase ?</p>
+<p>Dans notre première simulation, deux courants de ligne sont opposés et le troisième est presque nul. Pour quantifier l’effet sur la tension du réseau 90 kV, nous avons séparé les composantes directe et inverse. Le rapport de leurs modules, τ = 100 ∣V⁻∣ / ∣V⁺∣, donne le déséquilibre en pourcentage.</p><p>Nous avons ajouté une branche inductive et une branche capacitive entre les phases. Le pont de Steinmetz ainsi formé crée un courant de séquence inverse qui s’oppose à celui de la charge.</p>
+<div class="values"><div>Sans compensation<strong>3,764 %</strong></div><div>Avec le pont<strong>0,278 %</strong></div></div>
+<figure class="viz"><h3>Déséquilibre en tension</h3>
+<div class="gauge"><div class="limit"><span>Limite 1 %</span></div><div class="band" style="width:94.1%"></div><div class="band" style="width:6.95%"></div></div>
+<div class="ticks"><span>0</span><span>1</span><span>2</span><span>3</span><span>4 %</span></div>
+<div class="key"><span>Sans pont</span><span>Avec pont</span></div><figcaption>Simulation PLECS au même point de charge. Le seuil vient du sujet de bureau d’études.</figcaption></figure>
+<h3>Ce que j’en retiens</h3><p>La tension inverse chute d’environ 1 934 V à 143 V. Le seuil de 1 % du sujet est respecté à ce point de fonctionnement. La prochaine vérification serait de faire varier la puissance du train en conservant les valeurs fixes des composants.</p>
+<div class="end"><button class="btn dark" data-open="onduleur">Projet suivant</button>
+<button class="quiet" data-close>Fermer</button></div></div></dialog>
+<dialog class="project" id="onduleur" aria-labelledby="onduleur-title">
+<img class="story-cover" loading="lazy" src="assets/electronique.webp" alt="">
+<div class="inside"><p class="kicker">Électronique de puissance</p><h2 id="onduleur-title">Une alimentation ferroviaire à 15 kV<i>.</i></h2>
+<p class="byline">Étude en binôme · PLECS · Décembre 2026</p><p class="question">Comment passer de 25 kV à 50 Hz à une alimentation de 15 kV à 16,66 Hz tout en limitant l’ondulation du bus continu à 5 % ?</p>
+<p>Nous avons simulé un onduleur monophasé à modulation de largeur d’impulsion. En monophasé, la puissance instantanée oscille à deux fois la fréquence de sortie. Il faut donc traiter à la fois la composante à 33,3 Hz et les harmoniques de découpage.</p><p>Une première résonance tombait près de 900 Hz, dans la zone que nous souhaitions atténuer. Pour une capacité de 2,36 mF, nous avons porté l’inductance d’environ 13 µH à 1,32 mH. La fréquence propre du couple LC est alors proche de 90 Hz.</p>
+<div class="values"><div>Ondulation · Source continue<strong>3,6 %</strong></div><div>Ondulation · Avec redresseur<strong>7,0 %</strong></div></div>
+<figure class="viz"><h3>Déplacer la résonance</h3><p>Fréquence propre du filtre LC idéal pour C = 2,36 mF</p>
+<div class="seg"><button data-l="0.00001325" aria-pressed="true">13,25 µH</button><button data-l="0.00132" aria-pressed="false">1,32 mH</button></div>
+<div class="res"><span>2 f<sub>c</sub> = 900 Hz</span><b></b></div>
+<div class="ticks"><span>0</span><span>250</span><span>500</span><span>750</span><span>1000 Hz</span></div>
+<div class="freq">f₀ = 1 / (2π√LC) <strong aria-live="polite">≈ 900 Hz</strong></div>
+<figcaption>La porteuse est à 450 Hz. Les deux bras de l’onduleur créent des raies autour de 900 Hz. Le gain du filtre complet dépend aussi de la charge et de l’amortissement.</figcaption></figure>
+<h3>Ce que j’en retiens</h3><p>La limite est dépassée dans le second essai. Une composante à 50 Hz apparaît dans le spectre. Avant de redimensionner le filtre, je comparerais les deux spectres à charge identique pour isoler la contribution du redresseur.</p>
+<div class="end"><button class="btn dark" data-open="solaire">Projet suivant</button>
+<button class="quiet" data-close>Fermer</button></div></div></dialog>
+<dialog class="project" id="solaire" aria-labelledby="solaire-title">
+<img class="story-cover" loading="lazy" src="assets/centrale.webp" alt="">
+<div class="inside"><p class="kicker">Raccordement au réseau</p><h2 id="solaire-title">Une centrale solaire de 17,5 MWc<i>.</i></h2>
+<p class="byline">Étude en binôme · Grand-Brassac · Octobre 2026</p><p class="question">Si un câble devient indisponible, comment continuer à évacuer la production des huit postes de la centrale ?</p>
+<p>Nous sommes partis de 36 108 modules de 485 Wc, soit 17,512 MWc côté continu. Cette puissance crête ne donne pas directement le courant à transporter côté alternatif. Il faut tenir compte des onduleurs et de la puissance assignée des transformateurs.</p><p>Nous avons retenu deux départs de quatre postes reliés en bout par une liaison normalement ouverte. Après isolement du tronçon en défaut, cette liaison offre un autre chemin. Nous avons étudié les sections des câbles, les courants de court-circuit et les protections associées.</p>
+<div class="values"><div>Puissance crête des modules<strong>17,5 MWc</strong></div><div>Tension de raccordement<strong>20 kV</strong></div></div>
+<figure class="viz grid-demo"><h3>Deux départs, huit postes</h3>
+<div class="seg"><button data-mode="normal" aria-pressed="true">Régime normal</button><button data-mode="backup" aria-pressed="false">Secours</button></div>
+<svg viewBox="0 0 480 195" role="img" aria-label="Schéma simplifié du réseau de collecte">
+<g stroke="#e1eaf4" stroke-width="4" fill="none" stroke-linecap="round">
+<path d="M35 53V147M9 100H35" stroke-width="6"/><path d="M35 55H48M91 55H435V82M35 145H435V118" stroke="#6bd1c7"/>
+<path class="normal" d="M48 55H91 M435 118L460 86" stroke="#6bd1c7"/>
+<path class="backup" d="M435 118V82" stroke="#6bd1c7"/><path class="backup" d="M48 55L85 32" stroke="#ff9560"/></g>
+<g fill="white" text-anchor="middle" font-size="18"><circle cx="48" cy="55" r="4"/><circle cx="91" cy="55" r="4"/><circle cx="435" cy="82" r="4"/><circle cx="435" cy="118" r="4"/>
+<circle cx="125" cy="55" r="24" fill="#102536" stroke="#6bd1c7" stroke-width="2"/><text x="125" y="61">P1</text><circle cx="210" cy="55" r="24" fill="#102536" stroke="#6bd1c7" stroke-width="2"/><text x="210" y="61">P2</text><circle cx="295" cy="55" r="24" fill="#102536" stroke="#6bd1c7" stroke-width="2"/><text x="295" y="61">P3</text><circle cx="380" cy="55" r="24" fill="#102536" stroke="#6bd1c7" stroke-width="2"/><text x="380" y="61">P4</text><circle cx="125" cy="145" r="24" fill="#102536" stroke="#6bd1c7" stroke-width="2"/><text x="125" y="151">P1′</text><circle cx="210" cy="145" r="24" fill="#102536" stroke="#6bd1c7" stroke-width="2"/><text x="210" y="151">P2′</text><circle cx="295" cy="145" r="24" fill="#102536" stroke="#6bd1c7" stroke-width="2"/><text x="295" y="151">P3′</text><circle cx="380" cy="145" r="24" fill="#102536" stroke="#6bd1c7" stroke-width="2"/><text x="380" y="151">P4′</text><text x="37" y="24">20 kV</text></g></svg>
+<div aria-live="polite"><p class="normal">Liaison de bout ouverte. Chaque départ évacue la production de quatre postes.</p><p class="backup">Le tronçon de tête du premier départ est isolé. La liaison fermée permet aux huit postes de rejoindre le jeu de barres par le second départ.</p></div>
+<figcaption>Schéma de principe. Les contraintes de transit et de protection restent à vérifier.</figcaption></figure>
+<h3>Ce que j’en retiens</h3><p>Le point décisif est le courant dans le départ restant en régime de secours. Un câble adapté à quatre postes peut devoir évacuer la production des huit. Il faut vérifier sa tenue thermique et la coordination des protections dans cette configuration.</p>
+<div class="end"><button class="btn dark" data-open="bob">Projet suivant</button>
+<button class="quiet" data-close>Fermer</button></div></div></dialog>
+<dialog class="project" id="bob" aria-labelledby="bob-title">
+<img class="story-cover" loading="lazy" src="assets/nios.webp" alt="">
+<div class="inside"><p class="kicker">Systèmes embarqués</p><h2 id="bob-title">Les interruptions du robot BoB<i>.</i></h2>
+<p class="byline">Projet en binôme · C · Nios II sur FPGA · 2026</p><p class="question">Sur la carte de commande, le défilement des LED s’arrête pendant une demi-seconde. Est-ce le temporisateur qui s’arrête ou le processeur qui tarde à répondre ?</p>
+<p>Pour piloter le robot, nous devions concilier les commandes du joystick, les détecteurs de ligne et la détection d’obstacles. Nous avons d’abord isolé le problème de concurrence entre deux routines d’interruption sur la carte DE1-SoC.</p><p>Nous avons ajouté une attente de 500 ms dans la routine lente. L’oscilloscope affiche en jaune l’exécution de la routine rapide et en bleu celle de la routine lente. En autorisant la préemption, les impulsions jaunes réapparaissent pendant le niveau haut de la voie bleue.</p>
+<div class="values"><div>Attente imposée<strong>500 ms</strong></div><div>Période observée<strong>≈ 100 ms</strong></div></div>
+<figure class="viz traces"><div class="seg"><button data-photo="sans" aria-pressed="true">Sans préemption</button><button data-photo="avec" aria-pressed="false">Avec préemption</button></div>
+<img src="assets/sans.webp" alt="Les impulsions jaunes disparaissent quand la voie bleue est haute." loading="lazy" data-after="Les impulsions persistent quand la voie bleue est haute.">
+<figcaption>Nos relevés du 23 octobre 2026 · Base de temps de 250 ms/div</figcaption></figure>
+<h3>Ce que j’en retiens</h3><p>Le compteur continue de tourner lorsque son interruption est masquée. Le processeur peut manquer des échéances sans les rattraper. Pour la sécurité du robot, il reste à vérifier sur le matériel le cas où la détection d’un obstacle coïncide avec un changement de mode.</p>
+<div class="end"><button class="btn dark" data-open="equilibre">Projet suivant</button>
+<button class="quiet" data-close>Fermer</button></div></div></dialog>
+<dialog class="project" id="onee" aria-labelledby="onee-title">
+<img class="story-cover" loading="lazy" src="assets/poste.webp" alt="">
+<div class="inside"><p class="kicker">Expérience professionnelle</p><h2 id="onee-title">Les schémas de repérage à l’ONEE<i>.</i></h2>
+<p class="byline">Service Conduite et Exploitation · Fès, Maroc · Été 2026</p><p class="question">Comment faire reconnaître un départ sur un plan à une personne qui ne l’a pas dessiné ?</p>
+<p>Mon stage d’initiation à l’Office national de l’électricité et de l’eau potable m’a placé du côté de l’exploitation. J’ai repris les fonds de plans de cinq postes HTB et retracé leurs schémas de repérage sous AutoCAD.</p><p>Je commençais par les jeux de barres et les travées. J’organisais ensuite les équipements et leurs repères sur des calques distincts, en réutilisant les mêmes blocs pour les symboles communs. En relisant chaque départ, je vérifiais la correspondance avec le document source.</p>
+<div class="values"><div>Postes représentés<strong>5</strong></div><div>Visites de sites<strong>2</strong></div></div>
 
-  <main class="wrap">
-    <!-- HERO -->
-    <div class="hero">
-      <div>
-        <span class="chip" id="chip-loc">Toulouse, France</span>
-        <div class="title" id="hero-title">Welcome 👋</div>
-        <p class="lead" id="hero-lead">I’m Mohamed Alae Bahrar, a Moroccan engineering student passionate about electronics, mathematics, and innovation. After two intensive years of preparatory classes (MPSI–MP) at the Lycée d’Excellence Mohamed VI in Casablanca, I’m now studying at ENSEEIHT Toulouse, specializing in Electronics, Electrical Engineering, and Automation (EEA). I aim to deepen my skills and contribute to creating smarter, more connected technologies.</p>
-        <div class="actions">
-          <a class="btn primary" id="cta-contact" href="mailto:mohamedalaebahrar@gmail.com">Contact me</a>
-          <a class="btn" href="files/CV_FR.pdf" download id="cta-cv-fr">CV in French</a>
-          <a class="btn" href="files/CV_EN.pdf" download id="cta-cv-en">CV in English</a>
-        </div>
-      </div>
-      <div class="hero-card">
-        <div style="display:flex;gap:16px;align-items:center">
-          <img src="files/profile.jpg" alt="Profile picture" class="avatar"/>
-          <div>
-            <h3 style="margin:0 0 8px">Links</h3>
-            <p class="mono" style="margin:0 0 8px">Email: <a href="mailto:mohamedalaebahrar@gmail.com">mohamedalaebahrar@gmail.com</a><br>
-            Tel: <a href="tel:+33744241848">+33 7 44 24 18 48</a></p>
-            <div class="actions">
-              <a class="btn" href="https://fr.linkedin.com/in/mohamed-alae-bahrar-07890b35b" target="_blank" rel="noopener">LinkedIn</a>
-              <a class="btn" href="#" target="_blank">GitHub</a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- PAGES -->
-    <section id="home" class="page active">
-      <div class="card">
-        <h2>Overview</h2>
-        <p>Thanks for visiting my ePortfolio. I’m an engineering student at ENSEEIHT (3EA). This website gathers my curriculum, international mobility goals, civic involvement and activities. Feel free to download my CVs (FR/EN) and reach out.</p>
-      </div>
-    </section>
-
-    <section id="engineering" class="page">
-      <div class="card">
-        <h2>Engineering Course</h2>
-        <p>I’m currently studying for a diploma in electrical engineering. We follow a common core covering all the subjects; this page will be updated each semester.</p>
-
-        <div class="subtabs" data-group="eng">
-          <button class="tabbtn active" data-sub="eng-courses">Courses (S5)</button>
-          <button class="tabbtn" data-sub="eng-langs">Languages</button>
-          <button class="tabbtn" data-sub="eng-projects">Projects (à venir)</button>
-          <button class="tabbtn" data-sub="eng-productions">Productions (à venir)</button>
-        </div>
-
-        <div class="subpage active" id="eng-courses">
-          <div class="card" style="margin-top:10px">
-            <h3>S5 (current)</h3>
-            <ul>
-              <li>Integration and Probability</li>
-              <li>Fundamentals of Algorithmics, Programming, and Computer Architecture</li>
-              <li>Design of Logic Systems</li>
-              <li>Basics of Circuits</li>
-              <li>Physics for EEEA</li>
-              <li>Numerical Analysis and Statistics</li>
-              <li>Signals and Automation</li>
-              <li>Electrical Circuits and Systems</li>
-              <li>Connected Objects (IoT)</li>
-              <li>More Electric Aircraft</li>
-              <li>Introduction to Telecommunications</li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="subpage" id="eng-langs">
-          <div class="langgrid">
-            <div class="langcard"><h3 style="margin-top:0">Arabic <small style="opacity:.7">— Native</small></h3><div class="bar"><span style="width:100%"></span></div></div>
-            <div class="langcard"><h3 style="margin-top:0">French <small style="opacity:.7">— Advanced</small></h3><div class="bar"><span style="width:85%"></span></div></div>
-            <div class="langcard"><h3 style="margin-top:0">English <small style="opacity:.7">— Advanced</small></h3><div class="bar"><span style="width:85%"></span></div></div>
-            <div class="langcard"><h3 style="margin-top:0">Spanish (LV2) <small style="opacity:.7">— Basic, in progress</small></h3><div class="bar"><span style="width:40%"></span></div></div>
-          </div>
-        </div>
-
-        <div class="subpage" id="eng-projects">
-          <div class="card" style="margin-top:10px"><p>Academic projects will be listed here as they are completed. <em>À venir.</em></p></div>
-        </div>
-        <div class="subpage" id="eng-productions">
-          <div class="card" style="margin-top:10px"><p>Deliverables, reports and code repositories. <em>À venir.</em></p></div>
-        </div>
-      </div>
-    </section>
-
-    <section id="mobility" class="page">
-      <div class="card">
-        <h2>International Mobility</h2>
-        <p>As an international student in France, I value cultural openness and multilingual environments. Mobility opportunities include Europe (ERASMUS), Canada (Montréal, Québec, Sherbrooke) and the USA (Georgia Tech), via ENSEEIHT’s exchange and double-degree agreements.</p>
-
-        <div class="subtabs" data-group="mob">
-          <button class="tabbtn active" data-sub="mob-overview">Overview</button>
-          <button class="tabbtn" data-sub="mob-lv2">Languages (LV2)</button>
-          <button class="tabbtn" data-sub="mob-pce">PCE / Exchange (à venir)</button>
-        </div>
-
-        <div class="subpage active" id="mob-overview">
-          <div class="card" style="margin-top:10px"><p>I plan to apply for exchange programs in the next semesters. Priority tracks: EU ERASMUS and Canada.</p></div>
-        </div>
-        <div class="subpage" id="mob-lv2">
-          <div class="langgrid">
-            <div class="langcard"><h3 style="margin-top:0">Arabic <small style="opacity:.7">— Native</small></h3><div class="bar"><span style="width:100%"></span></div></div>
-            <div class="langcard"><h3 style="margin-top:0">French <small style="opacity:.7">— Advanced</small></h3><div class="bar"><span style="width:85%"></span></div></div>
-            <div class="langcard"><h3 style="margin-top:0">English <small style="opacity:.7">— Advanced</small></h3><div class="bar"><span style="width:85%"></span></div></div>
-            <div class="langcard"><h3 style="margin-top:0">Spanish (LV2) <small style="opacity:.7">— Basic, in progress</small></h3><div class="bar"><span style="width:40%"></span></div></div>
-          </div>
-        </div>
-        <div class="subpage" id="mob-pce">
-          <div class="card" style="margin-top:10px"><p>Documents and selections for PCE / exchange applications will be gathered here. <em>À venir.</em></p></div>
-        </div>
-      </div>
-    </section>
-
-    <section id="career" class="page">
-      <div class="card">
-        <h2>Career</h2>
-        <p>I aim to pursue electrical/electronic engineering and innovate — applying math, signal processing and systems to projects with real-world impact.</p>
-        <div class="actions" style="margin-top:10px">
-          <a class="btn" href="files/CV_FR.pdf" download>📄 CV – French</a>
-          <a class="btn" href="files/CV_EN.pdf" download>📄 CV – English</a>
-        </div>
-
-        <div class="subtabs" data-group="car">
-          <button class="tabbtn active" data-sub="car-about">About me</button>
-          <button class="tabbtn" data-sub="car-intern">Internships (à venir)</button>
-          <button class="tabbtn" data-sub="car-pep">PEP (à venir)</button>
-        </div>
-
-        <div class="subpage active" id="car-about">
-          <div class="card" style="margin-top:10px">
-            <h3>About me</h3>
-            <video controls preload="metadata" src="files/intro.mp4" style="max-width:420px;width:100%;border-radius:12px;border:1px solid #1c2332"></video>
-          </div>
-        </div>
-        <div class="subpage" id="car-intern">
-          <div class="card" style="margin-top:10px"><p>Internship experiences and reports will appear here. <em>À venir.</em></p></div>
-        </div>
-        <div class="subpage" id="car-pep">
-          <div class="card" style="margin-top:10px"><p>Personal/Professional Project (PEP): objectives, timeline and deliverables. <em>À venir.</em></p></div>
-        </div>
-      </div>
-    </section>
-
-    <section id="civic" class="page">
-      <div class="card">
-        <h2>Civic Engagement & Leadership</h2>
-        <p>I believe in useful, concrete actions. Recent involvements include:</p>
-        <ul>
-          <li>Peer-mentoring for new students (orientation, study methods, exam prep).</li>
-          <li>Health-quality awareness inspired by MQSS training (risk mapping basics, patient journey focus).</li>
-          <li>Student community support: organizing revision groups and sports activities to promote well-being.</li>
-        </ul>
-        <p>Leadership to me means clarity, responsibility and service to the team. I plan to volunteer in education or digital inclusion when possible.</p>
-      </div>
-    </section>
-
-    <section id="activities" class="page">
-      <div class="card">
-        <h2>Other Activities</h2>
-        <div class="cols">
-          <div>
-            <h3>Sports</h3>
-            <p>Football, swimming and cycling help me keep discipline and balance. I also train strength 4–5 times/week.</p>
-            <h3>Music</h3>
-            <p>Guitar is my creative space. My TIPE explores a probabilistic model to optimize the emotional impact of chord transitions.</p>
-          </div>
-          <div>
-            <h3>Side projects</h3>
-            <ul>
-              <li>TIPE — Probabilistic model for optimizing emotional transitions in guitar chord progressions (Markov chains, simulated annealing, Python demo).</li>
-            </ul>
-            <p>Curiosity drives me to mix electronics, math and software.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer>© <span id="year"></span> – Mohamed Alae Bahrar</footer>
-
-  <script>
-    const $=(s,a=false)=>a?document.querySelectorAll(s):document.querySelector(s);
-    const pages=$('section.page',true),links=$('nav a',true);
-    function show(p){pages.forEach(x=>x.classList.toggle('active',x.id===p));links.forEach(a=>a.classList.toggle('active',a.dataset.page===p));if(location.hash!==`#${p}`)history.replaceState(null,'',`#${p}`);window.scrollTo({top:0,behavior:'smooth'});} 
-    links.forEach(a=>a.addEventListener('click',e=>{e.preventDefault();show(a.dataset.page)}));
-    window.addEventListener('hashchange',()=>{const p=location.hash.slice(1)||'home';show(p)});show(location.hash.slice(1)||'home');
-
-    // Subtabs (scoped per group)
-    document.querySelectorAll('.subtabs').forEach(group=>{
-      const id=group.getAttribute('data-group');
-      const buttons=group.querySelectorAll('.tabbtn');
-      buttons.forEach(btn=>btn.addEventListener('click',()=>{
-        // toggle active button
-        buttons.forEach(b=>b.classList.remove('active'));
-        btn.classList.add('active');
-        // hide all subpages in this section
-        const container=group.parentElement; // the card
-        container.querySelectorAll('.subpage').forEach(sp=>sp.classList.remove('active'));
-        // show the requested one
-        const targetId=btn.dataset.sub;
-        const el=document.getElementById(targetId);
-        if(el) el.classList.add('active');
-      }));
-    });
-
-    // Simple i18n
-    const t={en:{role:'Student Engineer',loc:'Toulouse, France',welcome:'Welcome 👋',lead:'I’m Mohamed Alae Bahrar, a Moroccan engineering student passionate about electronics, mathematics, and innovation. After two intensive years of preparatory classes (MPSI–MP) at the Lycée d’Excellence Mohamed VI in Casablanca, I’m now studying at ENSEEIHT Toulouse, specializing in Electronics, Electrical Engineering, and Automation (EEA). I aim to deepen my skills and contribute to creating smarter, more connected technologies.',cvfr:'CV in French',cven:'CV in English',contact:'Contact me'},fr:{role:'Étudiant ingénieur',loc:'Toulouse, France',welcome:'Bienvenue 👋',lead:"J’aime apprendre, évoluer et dépasser mes limites. Je m’investis pleinement dans ce que j’entreprends.",cvfr:'CV – Français',cven:'CV – Anglais',contact:'Me contacter'}};
-    const setLang=L=>{document.getElementById('role').textContent=t[L].role;document.getElementById('chip-loc').textContent=t[L].loc;document.getElementById('hero-title').textContent=t[L].welcome;document.getElementById('hero-lead').textContent=t[L].lead;document.getElementById('cta-cv-fr').textContent=t[L].cvfr;document.getElementById('cta-cv-en').textContent=t[L].cven;document.getElementById('cta-contact').textContent=t[L].contact;document.getElementById('btn-en').classList.toggle('active',L==='en');document.getElementById('btn-fr').classList.toggle('active',L==='fr');document.documentElement.lang=L};
-    document.getElementById('btn-en').onclick=()=>setLang('en');
-    document.getElementById('btn-fr').onclick=()=>setLang('fr');
-    setLang('en');
-
-    document.getElementById('year').textContent=new Date().getFullYear();
-  </script>
-</body>
-</html>
-
-
-
-
-
-
-
-
-
-
-
-
-
+<h3>Ce que j’en retiens</h3><p>À Fès Amont et à Douyet, j’ai pu relier les symboles aux appareils réels. Un schéma unifilaire permet de suivre les connexions électriques. Un schéma de repérage doit aussi aider l’équipe à identifier le bon équipement sans ambiguïté.</p>
+<div class="end"><a href="#career" class="btn dark">Mon projet professionnel</a>
+<button class="quiet" data-close>Fermer</button></div></div></dialog>
+</body></html>
